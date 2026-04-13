@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОГЭ Английский — Тренажер Монологов</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Nunito', sans-serif; background: linear-gradient(180deg, #f0f4ff 0%, #e8eeff 100%); min-height: 100vh; color: #2d3748; }
+.screen { display: none; animation: fadeIn 0.5s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+.header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 24px 30px; color: white; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 6px 25px rgba(102,126,234,0.35); position: sticky; top: 0; z-index: 100; }
+.header h1 { font-size: 1.8em; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.back-btn { background: rgba(255,255,255,0.22); border: 2px solid rgba(255,255,255,0.3); color: white; padding: 14px 28px; border-radius: 30px; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 1.1em; transition: all 0.3s; }
+.back-btn:hover { background: rgba(255,255,255,0.38); transform: scale(1.06); }
+
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 28px; padding: 32px; max-width: 1600px; margin: 0 auto; }
+.task-card { background: white; border-radius: 28px; overflow: hidden; cursor: pointer; transition: all 0.35s; box-shadow: 0 6px 20px rgba(0,0,0,0.08); border: 3px solid transparent; }
+.task-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(102,126,234,0.28); border-color: #667eea; }
+.card-img { height: 300px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: #f7fafc; }
+.card-img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.4s; }
+.task-card:hover .card-img img { transform: scale(1.05); }
+.card-body { padding: 24px; }
+.card-body h3 { font-size: 1.5em; font-weight: 900; color: #2d3748; margin-bottom: 12px; line-height: 1.3; }
+.card-body p { font-size: 1.15em; color: #718096; line-height: 1.7; }
+.card-code { font-size: 1em; color: #a0aec0; margin-top: 12px; font-weight: 800; }
+
+.task-container { max-width: 950px; margin: 0 auto; padding: 32px; }
+.task-box { background: white; border-radius: 28px; padding: 40px; box-shadow: 0 6px 25px rgba(0,0,0,0.07); margin-bottom: 28px; }
+.task-box h2 { font-size: 1.8em; color: #553c9a; margin-bottom: 20px; display: flex; align-items: center; gap: 16px; font-weight: 900; }
+.task-box .task-text { font-size: 1.45em; color: #4a5568; line-height: 1.9; background: #faf5ff; padding: 28px; border-radius: 18px; border-left: 6px solid #805ad5; margin-bottom: 28px; font-weight: 600; }
+.task-points { list-style: none; }
+.task-points li { padding: 18px 22px; margin: 12px 0; background: #edf2f7; border-radius: 18px; font-size: 1.3em; display: flex; align-items: flex-start; gap: 16px; line-height: 1.7; font-weight: 600; }
+.task-points li span.num { background: #667eea; color: white; min-width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1em; font-weight: 900; flex-shrink: 0; }
+
+.btn-group { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+.btn { padding: 18px 36px; border-radius: 20px; border: none; font-family: inherit; font-weight: 900; font-size: 1.3em; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 14px; }
+.btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+.btn-primary:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(102,126,234,0.5); }
+.btn-secondary { background: #edf2f7; color: #4a5568; }
+.btn-secondary:hover { background: #e2e8f0; transform: scale(1.03); }
+
+.template-section { background: white; border-radius: 28px; padding: 36px; margin-bottom: 28px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+.template-section h3 { color: #553c9a; margin-bottom: 20px; font-size: 1.6em; font-weight: 900; }
+.template-line { background: #f7fafc; padding: 18px 28px; border-radius: 16px; margin: 12px 0; font-family: 'Nunito', sans-serif; font-size: 1.45em; color: #2d3748; border-left: 5px solid #d69e2e; font-weight: 700; line-height: 1.7; }
+.highlight { background: #fefcbf; padding: 4px 12px; border-radius: 10px; font-weight: 900; }
+
+.monologue-container { max-width: 1000px; margin: 0 auto; padding: 32px; }
+.monologue-box { background: white; border-radius: 28px; padding: 40px; box-shadow: 0 6px 25px rgba(0,0,0,0.07); margin-bottom: 28px; }
+.monologue-box h2 { color: #553c9a; margin-bottom: 28px; font-size: 1.9em; font-weight: 900; }
+
+.sentence { padding: 22px 28px; margin: 14px 0; border-radius: 20px; font-size: 1.65em; line-height: 1.7; position: relative; cursor: pointer; transition: all 0.3s; border: 3px solid transparent; font-weight: 700; }
+.sentence:hover { border-color: #cbd5e0; transform: translateX(6px); }
+.sentence .num { position: absolute; left: -14px; top: 50%; transform: translateY(-50%); background: #667eea; color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9em; font-weight: 900; }
+.sentence.intro { background: #ebf4ff; border-left: 6px solid #4299e1; }
+.sentence.point1 { background: #f0fff4; border-left: 6px solid #48bb78; }
+.sentence.point2 { background: #fffbeb; border-left: 6px solid #ed8936; }
+.sentence.point3 { background: #fef5ff; border-left: 6px solid #9f7aea; }
+.sentence.point4 { background: #fff5f5; border-left: 6px solid #fc8181; }
+.sentence.conclusion { background: #f0fff4; border-left: 6px solid #38a169; }
+
+.point-label { font-size: 1.15em; font-weight: 900; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1.5px; }
+.point-label.blue { color: #4299e1; }
+.point-label.green { color: #48bb78; }
+.point-label.orange { color: #ed8936; }
+.point-label.purple { color: #9f7aea; }
+.point-label.red { color: #fc8181; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 20px 0; padding: 16px; background: white; border-radius: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+.legend-item { display: flex; align-items: center; gap: 12px; font-size: 1.15em; font-weight: 800; }
+.legend-dot { width: 20px; height: 20px; border-radius: 50%; }
+
+.timer-bar { background: white; border-radius: 24px; padding: 22px 32px; margin-bottom: 28px; display: flex; align-items: center; gap: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+.timer-display { font-size: 2.8em; font-weight: 900; color: #667eea; font-variant-numeric: tabular-nums; }
+.timer-label { font-size: 1.2em; color: #718096; font-weight: 700; }
+.timer-btn { padding: 14px 30px; border-radius: 16px; border: none; font-family: inherit; font-weight: 800; cursor: pointer; transition: all 0.2s; font-size: 1.2em; }
+.timer-start { background: #48bb78; color: white; }
+.timer-start:hover { background: #38a169; }
+.timer-reset { background: #edf2f7; color: #4a5568; }
+.timer-reset:hover { background: #e2e8f0; }
+
+.checklist { list-style: none; padding: 0; }
+.checklist li { padding: 16px 20px; margin: 10px 0; background: #f7fafc; border-radius: 16px; display: flex; align-items: center; gap: 16px; font-size: 1.25em; font-weight: 700; }
+.checklist li input[type="checkbox"] { width: 26px; height: 26px; accent-color: #667eea; }
+
+.task-img-container { text-align: center; margin: 24px 0; }
+.task-img-container img { width: 100%; max-width: 700px; border-radius: 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); object-fit: contain; }
+
+@media (max-width: 600px) {
+  .menu-grid { grid-template-columns: 1fr; padding: 18px; gap: 20px; }
+  .header h1 { font-size: 1.4em; }
+  .task-container, .monologue-container { padding: 18px; }
+  .btn { padding: 16px 24px; font-size: 1.15em; }
+  .sentence { font-size: 1.35em; padding: 18px 20px; }
+  .task-box { padding: 26px; }
+  .task-box .task-text { font-size: 1.2em; }
+  .task-points li { font-size: 1.15em; }
+  .timer-display { font-size: 2.2em; }
+  .monologue-box h2 { font-size: 1.5em; }
+  .template-line { font-size: 1.2em; }
+  .card-img { height: 260px; }
+  .card-body h3 { font-size: 1.3em; }
+}
+</style>
+</head>
+<body>
+
+<div id="menuScreen" class="screen active">
+  <div class="header">
+    <h1>📝 ОГЭ Монологи — Тренажер</h1>
+    <button class="back-btn" onclick="showTemplate()">📋 Шаблон</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</div>
+
+<div id="taskScreen" class="screen">
+  <div class="header">
+    <h1 id="taskTitle">Задание</h1>
+    <button class="back-btn" onclick="showScreen('menuScreen')">← В меню</button>
+  </div>
+  <div class="task-container">
+    <div class="timer-bar">
+      <div>
+        <div class="timer-label">Подготовка (1.5 мин)</div>
+        <div class="timer-display" id="timerDisplay">1:30</div>
+      </div>
+      <button class="timer-btn timer-start" id="timerStartBtn" onclick="toggleTimer()">▶ Старт</button>
+      <button class="timer-btn timer-reset" onclick="resetTimer()">↺ Сброс</button>
+    </div>
+    <div class="task-img-container" id="taskImgContainer"></div>
+    <div class="task-box">
+      <h2>📌 Задание</h2>
+      <div class="task-text" id="taskText"></div>
+      <h3 style="color:#553c9a;margin-bottom:16px;font-size:1.45em;font-weight:900;">📋 Пункты плана:</h3>
+      <ol class="task-points" id="taskPoints"></ol>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="showMonologue()">🎤 Готовый монолог</button>
+      <button class="btn btn-secondary" onclick="showScreen('menuScreen')">← К заданиям</button>
+    </div>
+  </div>
+</div>
+
+<div id="monologueScreen" class="screen">
+  <div class="header">
+    <h1 id="monologueTitle">Монолог</h1>
+    <button class="back-btn" onclick="showScreen('taskScreen')">← К заданию</button>
+  </div>
+  <div class="monologue-container">
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#4299e1;"></div> Вступление</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#48bb78;"></div> Пункт 1</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ed8936;"></div> Пункт 2</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#9f7aea;"></div> Пункт 3</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#fc8181;"></div> Пункт 4</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#38a169;"></div> Заключение</div>
+    </div>
+    <div class="monologue-box">
+      <h2>🗣️ Готовый монолог</h2>
+      <div id="monologueSentences"></div>
+    </div>
+    <div class="monologue-box">
+      <h2>✅ Чек-лист для проверки</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" checked disabled> Все 4 пункта раскрыты</li>
+        <li><input type="checkbox" checked disabled> 10–12 предложений</li>
+        <li><input type="checkbox" checked disabled> Есть вступление и заключение</li>
+        <li><input type="checkbox" checked disabled> Связки между предложениями</li>
+        <li><input type="checkbox"> Я могу произнести это без долгих пауз</li>
+        <li><input type="checkbox"> Я понимаю каждое предложение</li>
+      </ul>
+    </div>
+    <div class="btn-group" style="margin-bottom:32px;">
+      <button class="btn btn-secondary" onclick="showScreen('taskScreen')">← К заданию</button>
+      <button class="btn btn-secondary" onclick="showScreen('menuScreen')">🏠 В меню</button>
+    </div>
+  </div>
+</div>
+
+<div id="templateScreen" class="screen">
+  <div class="header">
+    <h1>📋 Универсальный шаблон</h1>
+    <button class="back-btn" onclick="showScreen('menuScreen')">← В меню</button>
+  </div>
+  <div class="monologue-container">
+    <div class="template-section">
+      <h3>🎬 Вступление</h3>
+      <div class="template-line">I would like to give a talk about <span class="highlight">…</span></div>
+      <div class="template-line">This topic is very important for teenagers today.</div>
+    </div>
+    <div class="template-section">
+      <h3>1️⃣ Пункт 1 плана</h3>
+      <div class="template-line">First of all, I would like to say that <span class="highlight">…</span></div>
+      <div class="template-line">For example, <span class="highlight">…</span></div>
+    </div>
+    <div class="template-section">
+      <h3>2️⃣ Пункт 2 плана</h3>
+      <div class="template-line">As for the second point, I think that <span class="highlight">…</span></div>
+      <div class="template-line">This is because <span class="highlight">…</span></div>
+    </div>
+    <div class="template-section">
+      <h3>3️⃣ Пункт 3 плана</h3>
+      <div class="template-line">Speaking about <span class="highlight">…</span>, many people believe that <span class="highlight">…</span></div>
+      <div class="template-line">In my opinion, <span class="highlight">…</span></div>
+    </div>
+    <div class="template-section">
+      <h3>4️⃣ Пункт 4 плана</h3>
+      <div class="template-line">Personally, I think that <span class="highlight">…</span></div>
+      <div class="template-line">I believe it is important because <span class="highlight">…</span></div>
+    </div>
+    <div class="template-section">
+      <h3>🏁 Заключение</h3>
+      <div class="template-line">In conclusion, I would like to say that <span class="highlight">…</span></div>
+    </div>
+    <div style="background:#fef5ff;padding:32px;border-radius:24px;text-align:center;margin-top:24px;">
+      <p style="color:#553c9a;font-weight:900;font-size:1.6em;">Этот шаблон даёт 10–12 предложений и полностью закрывает все критерии задания! ✨</p>
+    </div>
+    <div class="btn-group" style="margin-top:28px;">
+      <button class="btn btn-primary" onclick="showScreen('menuScreen')">🏠 К заданиям</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const topicImages = {
+  'school': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/132f6d762-bb55-4af7-874b-25d70ad1219e.png',
+  'friends': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/1d1f7ac2f-b774-4b77-aea7-b038e5fcbce1.png',
+  'holidays': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/13cf5fc50-33d1-44d2-aff5-1580e618e01c.png',
+  'travel': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/13eacddea-d0fd-473e-8293-d99fcb47c033.png',
+  'books': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/1b692d4cb-d612-4dcd-8e8f-1a918b7fb499.png',
+  'sport': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/12f27d7e9-b110-4f17-ae91-e620ec0cd663.png',
+  'family': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/1fed8003b-effe-4515-96d0-6b5cd4282aff.png',
+  'animals': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/1967af3ca-08d4-4959-a904-c66b55ea8c00.png',
+  'shopping': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/1298b655a-c7f9-47f1-8fcb-1d7b2cfb49fe.png',
+  'environment': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/11dfecff2-3f3d-4d71-bb7f-56918922bc0a.png',
+  'tv': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/1b921569e-14b9-450b-84d2-b530a647d402.png',
+  'internet': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/13c4aab9e-36d3-4ec0-a795-23db9222c0d5.png',
+  'money': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/1ec7bb863-66d2-40cd-b234-b45411df51be.png',
+  'homework': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/1cddac39a-f587-4b7e-b2a8-5a221b4b6389.png',
+  'bestfriend': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/147be6b31-5546-49f3-abf4-83e6600478f4.png',
+  'place': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/169f4ccf0-4ea1-4ca2-82e9-4d3c01d31246.png',
+  'chores': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/172beb30c-1284-47a6-8c0c-a5161161c727.png',
+  'hobbies': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/1b6edd9bf-3dd1-4a7b-a8b4-114fc89abe57.png',
+  'films': 'https://image.qwenlm.ai/public_source/7eb25cf8-6fce-4521-80ec-9f260b99f724/1c8670b6e-e639-4bf9-a453-20a5094ed275.png'
+};
+
+const topicImageMap = {
+  'school': ['9F1047','7D3B5F','F93EA0','37A3A9','C666E8'],
+  'friends': ['31724F'],
+  'holidays': ['0BF608'],
+  'travel': ['52060A','C39D2F','3BA5AF'],
+  'books': ['262B27'],
+  'sport': ['328D2A','AE0AAD','589265'],
+  'family': ['BAB9DB'],
+  'animals': ['668AD5'],
+  'shopping': ['FAEEAB'],
+  'environment': ['AE51A8'],
+  'tv': ['D47EE4','5291EC'],
+  'internet': ['15B835'],
+  'money': ['56D1C8'],
+  'homework': ['DE3D92'],
+  'bestfriend': ['6E143C'],
+  'place': ['74F38A'],
+  'chores': ['D1478F'],
+  'hobbies': ['8B7C0D'],
+  'films': ['49B7CE']
+};
+
+const topics = [
+  {
+    id: '9F1047', title: 'Your School', code: '9F1047',
+    points: ['what your typical school day is like','what your favourite subject is, and why','what you like most about your school','what your attitude to your school life is'],
+    sentences: [
+      { text: 'I would like to give a talk about my school.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that my typical school day starts at half past eight and I usually have five or six lessons.', type: 'point1' },
+      { text: 'For example, on Mondays I have maths, Russian, English and physics, and I come home at about three o\'clock.', type: 'point1' },
+      { text: 'As for the second point, I think that English is my favourite subject because it is very interesting and useful.', type: 'point2' },
+      { text: 'This is because I want to travel and speak with people from different countries.', type: 'point2' },
+      { text: 'Speaking about my school, many people believe that our teachers are kind and friendly.', type: 'point3' },
+      { text: 'In my opinion, I like the school library most of all because I can read books and prepare for lessons there.', type: 'point3' },
+      { text: 'Personally, I think that my school life is great and exciting.', type: 'point4' },
+      { text: 'I believe it is important because school helps me get ready for my future.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that I really enjoy studying at my school.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '31724F', title: 'Conflicts with Friends', code: '31724F',
+    points: ['why teenagers can have a conflict with their friends','what you usually have conflicts with your friends about','how you usually make up with your friends','what your attitude to conflicts with your friends is'],
+    sentences: [
+      { text: 'I would like to give a talk about conflicts with friends.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that teenagers often have conflicts because they can disagree about many things.', type: 'point1' },
+      { text: 'For example, friends can argue about what games to play or which films to watch together.', type: 'point1' },
+      { text: 'As for the second point, I think I usually have conflicts about how to spend our free time.', type: 'point2' },
+      { text: 'This is because my friends and I sometimes have different ideas and interests.', type: 'point2' },
+      { text: 'Speaking about making up, many people believe it is hard to say sorry first.', type: 'point3' },
+      { text: 'In my opinion, it is best to talk honestly and explain how you feel.', type: 'point3' },
+      { text: 'Personally, I think that conflicts are normal but they should not last long.', type: 'point4' },
+      { text: 'I believe it is important because good friends should always try to understand each other.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that friendship is more important than any argument.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '0BF608', title: 'School Holidays', code: '0BF608',
+    points: ['when you have school holidays','what school holidays you would make longer, and why','what you enjoy doing during your school holidays','what your attitude to school holidays is'],
+    sentences: [
+      { text: 'I would like to give a talk about school holidays.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that we have school holidays in autumn, winter, spring and summer.', type: 'point1' },
+      { text: 'For example, winter holidays last about two weeks and summer holidays last for three whole months.', type: 'point1' },
+      { text: 'As for the second point, I think I would make summer holidays even longer.', type: 'point2' },
+      { text: 'This is because three months is not enough to rest, travel and do everything you want.', type: 'point2' },
+      { text: 'Speaking about my holidays, many people believe that teenagers just sit on their phones all day.', type: 'point3' },
+      { text: 'In my opinion, I enjoy going for walks, reading books and visiting my grandparents in the village.', type: 'point3' },
+      { text: 'Personally, I think that school holidays are the best time of the year.', type: 'point4' },
+      { text: 'I believe it is important because every student needs a good rest after hard work.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that holidays help us feel happy and ready for new studies.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '52060A', title: 'Travelling in Russia', code: '52060A',
+    points: ['why people like travelling in Russia','what means of transport is the most popular for travelling in Russia, and why','what places in Russia you would like to visit','what your attitude to travelling is'],
+    sentences: [
+      { text: 'I would like to give a talk about travelling in Russia.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that people love travelling in Russia because our country is huge and very beautiful.', type: 'point1' },
+      { text: 'For example, you can see mountains, lakes, old cities and modern towns all in one country.', type: 'point1' },
+      { text: 'As for the second point, I think the most popular means of transport is the train.', type: 'point2' },
+      { text: 'This is because trains are comfortable and you can see amazing views from the window.', type: 'point2' },
+      { text: 'Speaking about places to visit, many people believe that Moscow and Saint Petersburg are the most interesting cities.', type: 'point3' },
+      { text: 'In my opinion, I would really like to visit Lake Baikal and the Golden Ring towns.', type: 'point3' },
+      { text: 'Personally, I think travelling is a great way to learn about your country.', type: 'point4' },
+      { text: 'I believe it is important because travelling makes you smarter and gives wonderful memories.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that I love travelling and want to explore more of Russia.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '262B27', title: 'Reading Books', code: '262B27',
+    points: ['whether reading is popular with teenagers, and why, or why not','what kind of books you like reading','why many people prefer e-books to paper books','what your attitude to reading is'],
+    sentences: [
+      { text: 'I would like to give a talk about reading books.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that reading is not very popular with teenagers because they spend a lot of time on the Internet.', type: 'point1' },
+      { text: 'For example, many of my friends prefer watching videos or playing games instead of reading.', type: 'point1' },
+      { text: 'As for the second point, I think I like reading fantasy and adventure books the most.', type: 'point2' },
+      { text: 'This is because such books take me to amazing worlds and keep me very interested.', type: 'point2' },
+      { text: 'Speaking about e-books, many people believe they are more convenient than paper books.', type: 'point3' },
+      { text: 'In my opinion, e-books are lighter and you can carry hundreds of them on one small device.', type: 'point3' },
+      { text: 'Personally, I think reading is a wonderful hobby that helps you relax.', type: 'point4' },
+      { text: 'I believe it is important because reading improves your vocabulary and makes you think.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that everyone should read more books every day.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: 'C39D2F', title: 'Travelling (General)', code: 'C39D2F',
+    points: ['why most people enjoy travelling','what people like doing while travelling','what place you would like to go to, and why','what your attitude to travelling is'],
+    sentences: [
+      { text: 'I would like to give a talk about travelling.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that most people enjoy travelling because they want to see new places and have fun.', type: 'point1' },
+      { text: 'For example, when people travel they can relax and forget about their everyday problems.', type: 'point1' },
+      { text: 'As for the second point, I think people like taking photos, trying local food and meeting new people.', type: 'point2' },
+      { text: 'This is because travelling gives them new experiences and happy memories.', type: 'point2' },
+      { text: 'Speaking about my dream place, many people believe that Paris is the most beautiful city in the world.', type: 'point3' },
+      { text: 'In my opinion, I would really like to visit the sea and see the ocean for the first time.', type: 'point3' },
+      { text: 'Personally, I think travelling is one of the best things in life.', type: 'point4' },
+      { text: 'I believe it is important because you learn so much about the world and about yourself.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that I hope to travel more when I grow up.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '328D2A', title: 'Keeping Fit', code: '328D2A',
+    points: ['why doing sport is very important for modern teenagers','what else besides sport young people do to keep fit','what you enjoy doing in your free time','what your attitude to doing sports activities is'],
+    sentences: [
+      { text: 'I would like to give a talk about keeping fit.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that doing sport is important because it helps teenagers stay healthy and strong.', type: 'point1' },
+      { text: 'For example, sport gives you energy and helps you feel good about yourself.', type: 'point1' },
+      { text: 'As for the second point, I think young people also eat healthy food and walk a lot to keep fit.', type: 'point2' },
+      { text: 'This is because eating fruits and vegetables gives your body the vitamins it needs.', type: 'point2' },
+      { text: 'Speaking about my free time, many people believe that teenagers just play computer games all day.', type: 'point3' },
+      { text: 'In my opinion, I enjoy riding my bike and walking with my friends in the park.', type: 'point3' },
+      { text: 'Personally, I think doing sports activities is great for your body and mind.', type: 'point4' },
+      { text: 'I believe it is important because a healthy lifestyle helps you live longer and happier.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that everyone should find a sport they really enjoy.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: 'BAB9DB', title: 'Family', code: 'BAB9DB',
+    points: ['why family plays an important role in every person\'s life','what a typical Russian family is like','who you feel closest to in your family and why','what your attitude to having a big family is'],
+    sentences: [
+      { text: 'I would like to give a talk about family.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that family is important because your family always supports you.', type: 'point1' },
+      { text: 'For example, when you have a problem, your parents and relatives help you feel better.', type: 'point1' },
+      { text: 'As for the second point, I think a typical Russian family is not very big and has one or two children.', type: 'point2' },
+      { text: 'This is because many families live in flats and want to give their children everything they need.', type: 'point2' },
+      { text: 'Speaking about my family, many people believe that children are closer to their mothers.', type: 'point3' },
+      { text: 'In my opinion, I feel closest to my mother because she always listens to me and gives good advice.', type: 'point3' },
+      { text: 'Personally, I think having a big family is wonderful and exciting.', type: 'point4' },
+      { text: 'I believe it is important because more family members means more love and fun together.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that family is the most important thing in life.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '668AD5', title: 'Animals', code: '668AD5',
+    points: ['what wild animals live in your region','whether it is a good idea to keep a wild animal as a pet, and why','why people build zoos in cities and towns','what your attitude to zoos is'],
+    sentences: [
+      { text: 'I would like to give a talk about animals.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that there are many wild animals in my region, for example foxes and hares.', type: 'point1' },
+      { text: 'For example, they usually live in forests and fields near our village.', type: 'point1' },
+      { text: 'As for the second point, I think it is a bad idea to keep wild animals as pets because they need freedom.', type: 'point2' },
+      { text: 'This is because wild animals can be dangerous and they are not used to living in a flat.', type: 'point2' },
+      { text: 'Speaking about zoos, many people believe that they help protect animals.', type: 'point3' },
+      { text: 'In my opinion, zoos should be modern and comfortable so animals feel happy there.', type: 'point3' },
+      { text: 'Personally, I think zoos are useful if animals are treated well and have enough space.', type: 'point4' },
+      { text: 'I believe it is important because children can learn about animals and love nature more.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that animals play an important role in our life.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '7D3B5F', title: 'Your School (Useful Subjects)', code: '7D3B5F',
+    points: ['what your typical school day is like','what subjects at school you find most useful for your future, and why','what you are going to do when you leave school','what your attitude to school life is'],
+    sentences: [
+      { text: 'I would like to give a talk about my school.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that my typical school day starts at eight thirty and I have five or six lessons every day.', type: 'point1' },
+      { text: 'For example, on Fridays I finish earlier and I feel very happy about it.', type: 'point1' },
+      { text: 'As for the second point, I think English and maths are the most useful subjects for my future.', type: 'point2' },
+      { text: 'This is because you need maths for many jobs and English for travelling and communication.', type: 'point2' },
+      { text: 'Speaking about my plans, many people believe that going to university is the best choice after school.', type: 'point3' },
+      { text: 'In my opinion, I am going to study at university and become a teacher or a programmer.', type: 'point3' },
+      { text: 'Personally, I think school life is interesting even though it can be hard sometimes.', type: 'point4' },
+      { text: 'I believe it is important because school gives you knowledge and good friends.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that I will always remember my school years with joy.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: 'F93EA0', title: 'School Life', code: 'F93EA0',
+    points: ['what your weekday is like','what you like about your school most of all','whether you prefer classroom learning or online learning, and why','what your attitude to your school life is'],
+    sentences: [
+      { text: 'I would like to give a talk about school life.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that my weekday usually starts at seven in the morning and I go to school after breakfast.', type: 'point1' },
+      { text: 'For example, after lessons I often do my homework and then relax for a while.', type: 'point1' },
+      { text: 'As for the second point, I think I like my classmates most of all because they are fun and friendly.', type: 'point2' },
+      { text: 'This is because we always help each other and have a great time together.', type: 'point2' },
+      { text: 'Speaking about learning, many people believe that online learning is more convenient.', type: 'point3' },
+      { text: 'In my opinion, I prefer classroom learning because I can talk with my friends and teachers face to face.', type: 'point3' },
+      { text: 'Personally, I think my school life is very good and I enjoy it.', type: 'point4' },
+      { text: 'I believe it is important because school years are the best time in your life.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that I love my school and do not want to leave it.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: 'FAEEAB', title: 'Shopping', code: 'FAEEAB',
+    points: ['why many people enjoy shopping','who you like shopping with and why','what you like and dislike shopping for','what your attitude to online shopping is'],
+    sentences: [
+      { text: 'I would like to give a talk about shopping.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that many people enjoy shopping because they can buy nice things and have a good time.', type: 'point1' },
+      { text: 'For example, some people think shopping is a form of relaxation.', type: 'point1' },
+      { text: 'As for the second point, I think I like shopping with my mother because she always gives me good advice.', type: 'point2' },
+      { text: 'This is because she has good taste and knows where to find the best prices.', type: 'point2' },
+      { text: 'Speaking about what I buy, many people believe that teenagers love buying clothes and gadgets.', type: 'point3' },
+      { text: 'In my opinion, I like shopping for books and snacks, but I dislike buying shoes because it takes a long time.', type: 'point3' },
+      { text: 'Personally, I think online shopping is very convenient and modern.', type: 'point4' },
+      { text: 'I believe it is important because you can compare prices and buy things without leaving home.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that shopping is useful but you should not spend too much money.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: 'AE0AAD', title: 'Sports', code: 'AE0AAD',
+    points: ['why a lot of young people do sports nowadays','what sports clubs and teams there are in your school','what you do to keep fit','what your attitude to doing sports activities is'],
+    sentences: [
+      { text: 'I would like to give a talk about sports.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that many young people do sports because it is fashionable and healthy.', type: 'point1' },
+      { text: 'For example, teenagers watch sports stars on social media and want to be like them.', type: 'point1' },
+      { text: 'As for the second point, I think my school has a football team, a basketball team and a volleyball club.', type: 'point2' },
+      { text: 'This is because our school wants students to be active and healthy.', type: 'point2' },
+      { text: 'Speaking about keeping fit, many people believe you need to go to the gym every day.', type: 'point3' },
+      { text: 'In my opinion, I just do morning exercises, ride my bike and walk a lot with my dog.', type: 'point3' },
+      { text: 'Personally, I think doing sports activities makes me feel strong and happy.', type: 'point4' },
+      { text: 'I believe it is important because sport teaches you discipline and teamwork.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that everyone should try different sports to find the one they love.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: 'AE51A8', title: 'Environmental Problems', code: 'AE51A8',
+    points: ['why people worry about environmental problems nowadays','what the most serious environmental problem in the place where you live is','what young people can do to improve the ecological situation','what your attitude to environmental problems is'],
+    sentences: [
+      { text: 'I would like to give a talk about environmental problems.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that people worry about the environment because pollution and climate change affect everyone on the planet.', type: 'point1' },
+      { text: 'For example, many cities have dirty air and rivers are full of plastic waste.', type: 'point1' },
+      { text: 'As for the second point, I think the most serious problem in my town is air pollution from cars.', type: 'point2' },
+      { text: 'This is because there are too many cars on the roads and the air is not clean.', type: 'point2' },
+      { text: 'Speaking about solutions, many people believe that the government should do something first.', type: 'point3' },
+      { text: 'In my opinion, young people can also help by recycling waste and planting trees.', type: 'point3' },
+      { text: 'Personally, I think environmental problems are very serious and we must act now.', type: 'point4' },
+      { text: 'I believe it is important because the Earth is our only home and we need to protect it.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that every person can make a difference if they try.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '3BA5AF', title: 'Travelling (Season & Transport)', code: '3BA5AF',
+    points: ['why most people like travelling','which season is the best for travelling in your opinion','what means of transport is the best for travelling, and why','what your attitude to travelling is'],
+    sentences: [
+      { text: 'I would like to give a talk about travelling.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that most people like travelling because they want to see new places and experience new things.', type: 'point1' },
+      { text: 'For example, travelling helps people relax and learn about different cultures.', type: 'point1' },
+      { text: 'As for the second point, I think summer is the best season for travelling because the weather is warm.', type: 'point2' },
+      { text: 'This is because you can swim, go hiking and spend more time outdoors.', type: 'point2' },
+      { text: 'Speaking about transport, many people believe that travelling by plane is the fastest way.', type: 'point3' },
+      { text: 'In my opinion, I think the train is the best means of transport because it is cheaper and more comfortable.', type: 'point3' },
+      { text: 'Personally, I think travelling is one of the most exciting activities in life.', type: 'point4' },
+      { text: 'I believe it is important because travelling opens your mind and makes you see the world differently.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that I dream of visiting many countries in the future.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '37A3A9', title: 'Your School (Subjects & Exams)', code: '37A3A9',
+    points: ['what you like about your school most of all','how many lessons a day you usually have','what school subjects you have chosen for your exams, and why','what your attitude to the number of subjects you have to learn is'],
+    sentences: [
+      { text: 'I would like to give a talk about my school.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that I like my school teachers most of all because they are patient and explain everything well.', type: 'point1' },
+      { text: 'For example, my English teacher always makes lessons fun with games and interesting tasks.', type: 'point1' },
+      { text: 'As for the second point, I think I usually have five or six lessons a day depending on the day of the week.', type: 'point2' },
+      { text: 'This is because our timetable is planned so that we do not get too tired.', type: 'point2' },
+      { text: 'Speaking about exams, many people believe that choosing subjects is very difficult.', type: 'point3' },
+      { text: 'In my opinion, I have chosen English and biology because I want to become a doctor.', type: 'point3' },
+      { text: 'Personally, I think the number of subjects we learn is okay but sometimes it is too much.', type: 'point4' },
+      { text: 'I believe it is important because you need knowledge from many areas in real life.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that my school gives me good education and I am grateful for it.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '86CCA2', title: 'Free Time', code: '86CCA2',
+    points: ['whether you have a lot of free time, and why, or why not','what you enjoy doing in your free time','what your Sunday afternoons are like','what your attitude to planning your free time is'],
+    sentences: [
+      { text: 'I would like to give a talk about my free time.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that I do not have a lot of free time because I spend many hours at school and doing homework.', type: 'point1' },
+      { text: 'For example, on weekdays I only have about two or three free hours in the evening.', type: 'point1' },
+      { text: 'As for the second point, I think I enjoy listening to music and chatting with my friends the most.', type: 'point2' },
+      { text: 'This is because these activities help me relax after a busy day.', type: 'point2' },
+      { text: 'Speaking about Sundays, many people believe that weekends should be full of fun activities.', type: 'point3' },
+      { text: 'In my opinion, my Sunday afternoons are usually quiet and I spend them reading or watching films with my family.', type: 'point3' },
+      { text: 'Personally, I think planning your free time is useful but you should not plan everything.', type: 'point4' },
+      { text: 'I believe it is important because some free time should be spontaneous and unplanned.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that free time is very precious and we should enjoy every moment.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '49B7CE', title: 'Films', code: '49B7CE',
+    points: ['what kinds of films modern teenagers enjoy','where you prefer watching films: on TV, on the Internet or in the cinema, and why','what film you have seen recently, what it was about','what your attitude to watching films as a way to spend your free time is'],
+    sentences: [
+      { text: 'I would like to give a talk about films.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that modern teenagers enjoy action films, comedies and fantasy movies the most.', type: 'point1' },
+      { text: 'For example, my friends love watching superhero films and animated movies together.', type: 'point1' },
+      { text: 'As for the second point, I think I prefer watching films on the Internet because it is very convenient.', type: 'point2' },
+      { text: 'This is because you can choose any film you want and watch it whenever you like.', type: 'point2' },
+      { text: 'Speaking about recent films, many people believe that new Russian comedies are really funny.', type: 'point3' },
+      { text: 'In my opinion, I recently watched an adventure film about a boy who found a magic map, and it was amazing.', type: 'point3' },
+      { text: 'Personally, I think watching films is a great way to spend your free time.', type: 'point4' },
+      { text: 'I believe it is important because films teach you about life and help you forget about problems.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that I love films and watch them every weekend.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '56D1C8', title: 'Pocket Money', code: '56D1C8',
+    points: ['why it is important for a teenager to have pocket money','how much pocket money a week you usually get','what you spend your pocket money on and why','what your attitude to earning pocket money is'],
+    sentences: [
+      { text: 'I would like to give a talk about pocket money.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that pocket money is important because it teaches teenagers how to manage money.', type: 'point1' },
+      { text: 'For example, when you have your own money you learn what things cost and how to save.', type: 'point1' },
+      { text: 'As for the second point, I think I usually get about two hundred rubles a week from my parents.', type: 'point2' },
+      { text: 'This is because my parents think this amount is enough for small purchases.', type: 'point2' },
+      { text: 'Speaking about spending, many people believe that teenagers waste money on useless things.', type: 'point3' },
+      { text: 'In my opinion, I spend my money on snacks, books and sometimes I save up for a new game.', type: 'point3' },
+      { text: 'Personally, I think earning your own pocket money is a good idea.', type: 'point4' },
+      { text: 'I believe it is important because it teaches you responsibility and hard work.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that pocket money helps teenagers become more independent.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: 'DE3D92', title: 'School Homework', code: 'DE3D92',
+    points: ['how long it takes you to do your homework','what subject you usually start with, and why','whether schoolchildren should be given more or less homework, and why','what your attitude to school homework is'],
+    sentences: [
+      { text: 'I would like to give a talk about school homework.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that it usually takes me about two hours to do all my homework.', type: 'point1' },
+      { text: 'For example, if I have a test the next day, I can spend even more time preparing.', type: 'point1' },
+      { text: 'As for the second point, I think I usually start with maths homework because it is the most difficult subject for me.', type: 'point2' },
+      { text: 'This is because I need more time and energy for maths problems.', type: 'point2' },
+      { text: 'Speaking about homework amount, many people believe that teachers give too much homework.', type: 'point3' },
+      { text: 'In my opinion, schoolchildren should be given less homework so they have time to rest and do other things.', type: 'point3' },
+      { text: 'Personally, I think homework is useful but it should not take the whole evening.', type: 'point4' },
+      { text: 'I believe it is important because students need free time for their hobbies and health.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that homework helps us learn but too much of it is bad.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: 'D47EE4', title: 'TV', code: 'D47EE4',
+    points: ['why people spend time watching TV','what most teenagers prefer: watching TV or browsing the Internet, and why','whether there is a TV programme you really like','what your attitude to watching TV as a way to spend your free time is'],
+    sentences: [
+      { text: 'I would like to give a talk about TV.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that people watch TV because they want to relax and get information about the world.', type: 'point1' },
+      { text: 'For example, after work many families sit together and watch news or films.', type: 'point1' },
+      { text: 'As for the second point, I think most teenagers prefer browsing the Internet because it is more interactive.', type: 'point2' },
+      { text: 'This is because on the Internet you can choose exactly what you want to watch or read.', type: 'point2' },
+      { text: 'Speaking about programmes, many people believe that talent shows are the most popular.', type: 'point3' },
+      { text: 'In my opinion, I really like watching nature documentaries about animals and travel.', type: 'point3' },
+      { text: 'Personally, I think watching TV is okay sometimes but you should not spend too much time in front of the screen.', type: 'point4' },
+      { text: 'I believe it is important because spending time outdoors is better for your health.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that TV can be useful but moderation is the key.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '5291EC', title: 'TV (Popularity & Family)', code: '5291EC',
+    points: ['whether watching TV is a popular pastime with teenagers, and why, or why not','how many hours a week you watch TV','what TV programme is the most popular within your family','what your attitude to TV is'],
+    sentences: [
+      { text: 'I would like to give a talk about TV.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that watching TV is not very popular with teenagers because they use their phones instead.', type: 'point1' },
+      { text: 'For example, my friends watch short videos on social media much more than television.', type: 'point1' },
+      { text: 'As for the second point, I think I watch TV for about three or four hours a week.', type: 'point2' },
+      { text: 'This is because I only watch TV on weekends when my family is together.', type: 'point2' },
+      { text: 'Speaking about family programmes, many people believe that news is the most popular.', type: 'point3' },
+      { text: 'In my opinion, the most popular programme in our family is a funny comedy show on Saturday evenings.', type: 'point3' },
+      { text: 'Personally, I think TV is useful for news and educational programmes.', type: 'point4' },
+      { text: 'I believe it is important because TV can teach you many interesting things if you choose the right channels.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that TV is good but should not replace real-life activities.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: 'C666E8', title: 'Your School (Changes)', code: 'C666E8',
+    points: ['what you like most about your school','what weekday you find the most difficult, and why','what you would like to change in your school life','what your attitude to your school life is'],
+    sentences: [
+      { text: 'I would like to give a talk about my school.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that I like the friendly atmosphere at my school most of all.', type: 'point1' },
+      { text: 'For example, the students and teachers always greet each other and help one another.', type: 'point1' },
+      { text: 'As for the second point, I think Monday is the most difficult weekday because you have to get back to work after the weekend.', type: 'point2' },
+      { text: 'This is because it is hard to wake up early on Monday morning.', type: 'point2' },
+      { text: 'Speaking about changes, many people believe that schools should start later in the morning.', type: 'point3' },
+      { text: 'In my opinion, I would like to have more practical lessons and fewer boring tests.', type: 'point3' },
+      { text: 'Personally, I think my school life is good overall even though there are some things I would change.', type: 'point4' },
+      { text: 'I believe it is important because school is where you spend most of your childhood.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that I am happy to be a student at my school.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '84B5E9', title: 'Learning Foreign Languages', code: '84B5E9',
+    points: ['why lots of people learn foreign languages nowadays','why you have chosen to do the English exam this year','what you did to prepare for your English exam','what your attitude to learning foreign languages is'],
+    sentences: [
+      { text: 'I would like to give a talk about learning foreign languages.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that people learn foreign languages because it helps them find better jobs and travel easily.', type: 'point1' },
+      { text: 'For example, if you speak English you can communicate with people from almost any country.', type: 'point1' },
+      { text: 'As for the second point, I have chosen to do the English exam because English is the most popular language in the world.', type: 'point2' },
+      { text: 'This is because I want to go to a good university and English is needed for most programmes.', type: 'point2' },
+      { text: 'Speaking about preparation, many people believe that going to extra classes is the best way to prepare.', type: 'point3' },
+      { text: 'In my opinion, I prepared by doing practice tests, watching films in English and reading books.', type: 'point3' },
+      { text: 'Personally, I think learning foreign languages is very useful and exciting.', type: 'point4' },
+      { text: 'I believe it is important because knowing another language opens many doors in life.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that I am proud of my English level and I will keep learning.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '589265', title: 'Keeping Fit (Healthy Lifestyle)', code: '589265',
+    points: ['why a healthy lifestyle is popular nowadays','what you do to keep fit','what sports activities are popular with teenagers in your region','what your attitude to a healthy lifestyle is'],
+    sentences: [
+      { text: 'I would like to give a talk about keeping fit.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that a healthy lifestyle is popular nowadays because people understand that health is the most important thing.', type: 'point1' },
+      { text: 'For example, many famous people on social media talk about healthy eating and exercise.', type: 'point1' },
+      { text: 'As for the second point, I think I keep fit by jogging in the park every morning and eating more vegetables.', type: 'point2' },
+      { text: 'This is because I want to have a strong body and feel energetic every day.', type: 'point2' },
+      { text: 'Speaking about sports in my region, many people believe that football and basketball are the most popular.', type: 'point3' },
+      { text: 'In my opinion, swimming and cycling are also very popular with teenagers in my area.', type: 'point3' },
+      { text: 'Personally, I think a healthy lifestyle is the best choice for everyone.', type: 'point4' },
+      { text: 'I believe it is important because it helps you live longer and enjoy every day.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that being healthy is not hard if you start today.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '15B835', title: 'The Internet', code: '15B835',
+    points: ['why today\'s teenagers use the Internet so much','how the Internet makes long-distance communication easier','what dangers teenagers can face when they use the Internet','what your attitude to the Internet is'],
+    sentences: [
+      { text: 'I would like to give a talk about the Internet.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that teenagers use the Internet so much because it is fun, useful and always available.', type: 'point1' },
+      { text: 'For example, you can study, play games, watch videos and talk to friends all in one place.', type: 'point1' },
+      { text: 'As for the second point, I think the Internet makes long-distance communication very easy through apps like WhatsApp and Telegram.', type: 'point2' },
+      { text: 'This is because you can send messages, make video calls and share photos instantly.', type: 'point2' },
+      { text: 'Speaking about dangers, many people believe that the biggest danger is online bullying.', type: 'point3' },
+      { text: 'In my opinion, teenagers should also be careful about giving personal information to strangers.', type: 'point3' },
+      { text: 'Personally, I think the Internet is a wonderful invention but you must use it wisely.', type: 'point4' },
+      { text: 'I believe it is important because spending too much time online can be bad for your health.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that the Internet is great if you know how to use it safely.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '6E143C', title: 'Your Best Friend', code: '6E143C',
+    points: ['what people need friends for','how long you and your friend have known each other','what you enjoy doing together','what your attitude to friendship is'],
+    sentences: [
+      { text: 'I would like to give a talk about my best friend.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that people need friends because friends make life more fun and help you when you are sad.', type: 'point1' },
+      { text: 'For example, a good friend always listens to you and supports you in difficult times.', type: 'point1' },
+      { text: 'As for the second point, I think I have known my best friend for about seven years since we were little children.', type: 'point2' },
+      { text: 'This is because we went to the same kindergarten and then the same school.', type: 'point2' },
+      { text: 'Speaking about our activities, many people believe that teenagers just play games on their phones together.', type: 'point3' },
+      { text: 'In my opinion, we enjoy walking in the park, watching films and doing our homework together.', type: 'point3' },
+      { text: 'Personally, I think friendship is one of the most valuable things in life.', type: 'point4' },
+      { text: 'I believe it is important because true friends stay with you forever.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that I am very lucky to have such a great friend.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '74F38A', title: 'The Place Where You Live', code: '74F38A',
+    points: ['what your city, town or village is famous for','what your favourite place in your city, town or village is, and why you like it','whether you are going to stay in your city, town or village after leaving school or move to another place, and why','what your attitude to your city, town or village is'],
+    sentences: [
+      { text: 'I would like to give a talk about the place where I live.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that my town is famous for its beautiful parks and an old church in the centre.', type: 'point1' },
+      { text: 'For example, tourists often come to visit our local museum and the river bank.', type: 'point1' },
+      { text: 'As for the second point, I think my favourite place is the big park near my house because it is quiet and green.', type: 'point2' },
+      { text: 'This is because I can go there to read, walk or just think about things.', type: 'point2' },
+      { text: 'Speaking about the future, many people believe that young people always leave small towns for big cities.', type: 'point3' },
+      { text: 'In my opinion, I would like to move to a bigger city after school because there are more universities and job opportunities.', type: 'point3' },
+      { text: 'Personally, I think my town is a nice and cosy place to live.', type: 'point4' },
+      { text: 'I believe it is important because it is my home and I will always love it.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that my town is small but it is very special to me.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: 'D1478F', title: 'Household Chores', code: 'D1478F',
+    points: ['why it is important to share the household chores in a family','how household chores are divided in your family','what household chores you like and dislike doing and why','what your attitude to ignoring household chores is'],
+    sentences: [
+      { text: 'I would like to give a talk about household chores.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that sharing household chores is important because it makes life easier for everyone in the family.', type: 'point1' },
+      { text: 'For example, if everyone helps, the house stays clean and parents do not get too tired.', type: 'point1' },
+      { text: 'As for the second point, I think in my family my mother cooks, my father fixes things and I clean my room and wash the dishes.', type: 'point2' },
+      { text: 'This is because every family member has their own responsibilities.', type: 'point2' },
+      { text: 'Speaking about my preferences, many people believe that teenagers hate doing chores.', type: 'point3' },
+      { text: 'In my opinion, I like cooking because it is creative, but I dislike cleaning the bathroom because it takes too long.', type: 'point3' },
+      { text: 'Personally, I think ignoring household chores is not fair to other family members.', type: 'point4' },
+      { text: 'I believe it is important because everyone should contribute to keeping the home clean.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that doing chores teaches you responsibility and helps your family.', type: 'conclusion' }
+    ]
+  },
+  {
+    id: '8B7C0D', title: 'Hobbies', code: '8B7C0D',
+    points: ['why it is important for people to have a hobby','what your hobby is and how long you have been doing it','how much time a week you give to your hobby and why','what your attitude to creative hobbies is'],
+    sentences: [
+      { text: 'I would like to give a talk about hobbies.', type: 'intro' },
+      { text: 'This topic is very important for teenagers today.', type: 'intro' },
+      { text: 'First of all, I would like to say that having a hobby is important because it helps you relax and discover your talents.', type: 'point1' },
+      { text: 'For example, a hobby gives you something exciting to look forward to after school.', type: 'point1' },
+      { text: 'As for the second point, I think my hobby is drawing and I have been doing it for about five years.', type: 'point2' },
+      { text: 'This is because I started taking art classes when I was very young and I loved them.', type: 'point2' },
+      { text: 'Speaking about time, many people believe that teenagers spend too much time on their hobbies.', type: 'point3' },
+      { text: 'In my opinion, I give about five or six hours a week to drawing because it makes me happy.', type: 'point3' },
+      { text: 'Personally, I think creative hobbies are very useful for developing imagination and patience.', type: 'point4' },
+      { text: 'I believe it is important because creative activities help you express yourself and relieve stress.', type: 'point4' },
+      { text: 'In conclusion, I would like to say that everyone should have a hobby they truly love.', type: 'conclusion' }
+    ]
+  }
+];
+
+function getTopicImage(id) {
+  for (const [key, ids] of Object.entries(topicImageMap)) {
+    if (ids.includes(id)) return topicImages[key];
+  }
+  return topicImages['school'];
+}
+
+let currentTopic = null;
+let timerInterval = null;
+let timerSeconds = 90;
+let timerRunning = false;
+
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  if (screenId === 'menuScreen') {
+    resetTimer();
+  }
+}
+
+function showTemplate() {
+  showScreen('templateScreen');
+}
+
+function renderMenu() {
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  topics.forEach((topic) => {
+    const card = document.createElement('div');
+    card.className = 'task-card';
+    card.onclick = () => openTask(topic);
+    const imgUrl = getTopicImage(topic.id);
+    card.innerHTML = `
+      <div class="card-img"><img src="${imgUrl}" alt="${topic.title}" loading="lazy"></div>
+      <div class="card-body">
+        <h3>${topic.title}</h3>
+        <p>${topic.points.join('; ')}</p>
+        <div class="card-code">Код: ${topic.code}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function openTask(topic) {
+  currentTopic = topic;
+  document.getElementById('taskTitle').textContent = topic.title;
+  document.getElementById('taskText').innerHTML = `<strong>Task 3.</strong> You are going to give a talk about <strong>${topic.title.toLowerCase()}</strong>. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences).<br><strong>Remember to say:</strong>`;
+  const pointsEl = document.getElementById('taskPoints');
+  pointsEl.innerHTML = '';
+  topic.points.forEach((p, i) => {
+    pointsEl.innerHTML += `<li><span class="num">${i+1}</span> ${p}</li>`;
+  });
+  const imgContainer = document.getElementById('taskImgContainer');
+  imgContainer.innerHTML = `<img src="${getTopicImage(topic.id)}" alt="${topic.title}">`;
+  resetTimer();
+  showScreen('taskScreen');
+}
+
+function showMonologue() {
+  if (!currentTopic) return;
+  document.getElementById('monologueTitle').textContent = 'Монолог: ' + currentTopic.title;
+  const container = document.getElementById('monologueSentences');
+  container.innerHTML = '';
+
+  let currentSection = '';
+  const sectionMap = {
+    'intro': { label: 'Вступление', cls: 'blue' },
+    'point1': { label: 'Пункт 1 плана', cls: 'green' },
+    'point2': { label: 'Пункт 2 плана', cls: 'orange' },
+    'point3': { label: 'Пункт 3 плана', cls: 'purple' },
+    'point4': { label: 'Пункт 4 плана', cls: 'red' },
+    'conclusion': { label: 'Заключение', cls: 'green' }
+  };
+
+  currentTopic.sentences.forEach((s, i) => {
+    if (s.type !== currentSection) {
+      currentSection = s.type;
+      const sec = sectionMap[currentSection];
+      const labelDiv = document.createElement('div');
+      labelDiv.className = `point-label ${sec.cls}`;
+      labelDiv.textContent = sec.label;
+      container.appendChild(labelDiv);
+    }
+    const div = document.createElement('div');
+    div.className = `sentence ${s.type}`;
+    div.innerHTML = `<span class="num">${i+1}</span>${s.text}`;
+    div.onclick = () => {
+      div.style.background = div.style.background === 'rgb(254, 243, 199)' ? '' : '#fef3c7';
+    };
+    container.appendChild(div);
+  });
+
+  showScreen('monologueScreen');
+}
+
+function toggleTimer() {
+  const btn = document.getElementById('timerStartBtn');
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    btn.textContent = '▶ Старт';
+    btn.style.background = '#48bb78';
+  } else {
+    timerRunning = true;
+    btn.textContent = '⏸ Пауза';
+    btn.style.background = '#ed8936';
+    timerInterval = setInterval(() => {
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.textContent = '⏰ Время!';
+        btn.style.background = '#fc8181';
+        return;
+      }
+      timerSeconds--;
+      updateTimerDisplay();
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = 90;
+  updateTimerDisplay();
+  const btn = document.getElementById('timerStartBtn');
+  btn.textContent = '▶ Старт';
+  btn.style.background = '#48bb78';
+}
+
+function updateTimerDisplay() {
+  const min = Math.floor(timerSeconds / 60);
+  const sec = timerSeconds % 60;
+  document.getElementById('timerDisplay').textContent = `${min}:${sec.toString().padStart(2, '0')}`;
+}
+
+renderMenu();
+</script>
+</body>
+</html>
+
